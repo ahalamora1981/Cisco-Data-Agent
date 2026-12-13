@@ -11,20 +11,20 @@ the product code base.
 
 ## Deliverables
 
-| File | Audience | Shape |
-|---|---|---|
-| `Cisco_Mechanical_Quality_Data_Analysis_Agent_Estimate_Overview.xlsx` | Submission — client and team | One `Overview` sheet, A3 landscape, 2 pages |
-| `estimate-overview.html` | Share link — anyone with the URL | Single file, no scripts, responsive |
-| `Cisco_Mechanical_Quality_Data_Analysis_Agent_Effort_Estimate.xlsx` | Internal only | 4 sheets: Summary & Timeline, WBS & Effort, Role & Capacity, Risks & Assumptions |
+| Artifact | File | Audience | Shape |
+|---|---|---|---|
+| Overview | `..._Estimate_Overview.xlsx` | Submission — client and team | One `Overview` sheet, A3 landscape, 2 pages |
+| Share page | `estimate-overview.html` | Anyone with the URL | Single file, no scripts, responsive |
+| Detailed | `..._Effort_Estimate.xlsx` | Internal only | 4 sheets: Summary & Timeline, WBS & Effort, Role & Capacity, Risks & Assumptions |
 
-The public page renders the same content as the overview workbook:
+Both workbooks carry the full prefix `Cisco_Mechanical_Quality_Data_Analysis_Agent_`.
+
+The share page renders the same content as the Overview workbook:
 **https://share.orca.dev/a/bAUEiTtYMa1r**
 
-> The four-sheet workbook carries task-level WBS and role loading. It is kept out of
-> the client submission on purpose — the overview is the contract, the detail is the
-> backup for questions.
-
----
+> The detailed workbook carries task-level WBS and role loading. It is kept out of the
+> client submission on purpose — the overview is the contract, the detail is the backup
+> for questions.
 
 ## At a glance
 
