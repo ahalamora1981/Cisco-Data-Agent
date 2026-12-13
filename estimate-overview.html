@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Quality Data Analysis AI Agent — Effort &amp; Timeline Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#0b2030;
+    --panel:#0e2536;
+    --ink:#e9f2f7;
+    --dim:rgba(233,242,247,.60);
+    --faint:rgba(233,242,247,.34);
+    --hair:rgba(233,242,247,.14);
+    --hair2:rgba(233,242,247,.28);
+    --accent:#f2b705;
+    --teal:#86c9c0;
+    --display:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
+    --body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    overflow-x:hidden;
+    background:
+      radial-gradient(900px 500px at 18% -8%, rgba(134,201,192,.10), transparent 70%),
+      radial-gradient(1000px 620px at 88% 4%, rgba(242,183,5,.05), transparent 72%),
+      var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:clamp(20px,4vw,56px) clamp(16px,4vw,48px) 64px;
+  }
+  .wrap{max-width:1220px;margin:0 auto}
+
+  /* ---------------- masthead ---------------- */
+  .masthead{
+    display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    padding-bottom:14px;border-bottom:1px solid var(--hair);margin-bottom:26px;
+  }
+  .masthead .org{font-family:var(--display);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .masthead .stamp{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+  h1{
+    font-family:var(--display);font-weight:600;
+    font-size:clamp(38px,5.6vw,66px);line-height:.94;letter-spacing:-.012em;
+    margin:0 0 18px;max-width:22ch;
+  }
+  .standfirst{
+    font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:var(--dim);
+    max-width:62ch;margin:0 0 34px;
+  }
+  .standfirst b{color:var(--ink);font-weight:500}
+
+  /* ---------------- drawing sheet ---------------- */
+  .sheet{
+    border:1px solid var(--hair);
+    background:linear-gradient(180deg, rgba(233,242,247,.035), rgba(233,242,247,0) 42%), var(--panel);
+    padding:clamp(16px,2vw,26px) 0 0;
+    overflow:hidden;
+  }
+  .sheet-inner{padding:0 clamp(14px,2.2vw,28px)}
+  .sheet-title{
+    display:flex;justify-content:space-between;gap:20px;align-items:baseline;
+    font-family:var(--display);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+    padding-bottom:12px;margin-bottom:4px;
+  }
+  .drawing{width:100%;height:auto;display:block}
+  .drawing text{font-family:var(--body);font-variant-numeric:tabular-nums}
+  .reveal{clip-path:inset(0 100% 0 0);animation:draw 1100ms cubic-bezier(.22,.61,.36,1) 120ms forwards}
+  @keyframes draw{to{clip-path:inset(0 0 0 0)}}
+  @media (prefers-reduced-motion: reduce){ .reveal{clip-path:none;animation:none} }
+
+  .titleblock{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    border-top:1px solid var(--hair);margin-top:clamp(6px,1.6vw,16px);
+  }
+  .titleblock > div{padding:14px clamp(14px,2.2vw,28px) 16px;border-right:1px solid var(--hair)}
+  .titleblock > div:last-child{border-right:none}
+  .titleblock dt{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+  .titleblock dd{margin:0;font-family:var(--display);font-size:21px;font-weight:600;line-height:1.15}
+  .titleblock dd .u{font-family:var(--body);font-size:15px;font-weight:400;color:var(--dim)}
+  .titleblock dd small{display:block;font-family:var(--body);font-size:12.5px;font-weight:400;color:var(--dim);margin-top:3px}
+
+  /* ---------------- section pattern ---------------- */
+  .sec{
+    display:grid;grid-template-columns:190px minmax(0,1fr);
+    gap:clamp(18px,3vw,48px);
+    padding-top:clamp(26px,3.4vw,40px);
+    border-top:1px solid var(--hair);
+    margin-top:clamp(26px,3.4vw,40px);
+  }
+  .sec > h2{
+    font-family:var(--display);font-weight:500;font-size:19px;line-height:1.25;
+    color:var(--faint);margin:2px 0 0;letter-spacing:.01em;
+  }
+  .sec-body{min-width:0}
+  .sec-body > p{margin:0 0 14px;color:var(--dim);font-size:15.5px;max-width:66ch}
+  .sec-body > p:last-child{margin-bottom:0}
+  .sec-body b{color:var(--ink);font-weight:500}
+
+  /* ---------------- ledger ---------------- */
+  .ledger{margin:0;border-top:1px solid var(--hair2)}
+  .ledger div{
+    display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(12px,2vw,28px);
+    padding:11px 0;border-bottom:1px solid var(--hair);
+  }
+  .ledger dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:2px}
+  .ledger dd{margin:0;font-size:15px;color:var(--dim)}
+  .ledger dd b{color:var(--ink);font-weight:500}
+
+  /* ---------------- phase table ---------------- */
+  table.phases{width:100%;border-collapse:collapse;border-top:1px solid var(--hair2)}
+  table.phases th{
+    font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);
+    text-align:left;font-weight:500;padding:8px 10px 8px 0;border-bottom:1px solid var(--hair2);
+  }
+  table.phases td{padding:14px 10px 14px 0;border-bottom:1px solid var(--hair);vertical-align:top;font-size:14.5px}
+  table.phases tr:last-child td{border-bottom:1px solid var(--hair2)}
+  table.phases .code{font-family:var(--display);font-size:13px;font-weight:600;color:var(--teal);width:44px;letter-spacing:.04em}
+  table.phases .item{font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);line-height:1.25;width:29%}
+  table.phases .num{font-family:var(--display);font-size:17px;font-weight:600;text-align:right;width:62px;font-variant-numeric:tabular-nums}
+  table.phases .dim{font-weight:400;color:var(--faint);font-size:15px;width:56px}
+  table.phases .out{color:var(--dim);font-size:14px;line-height:1.45}
+  table.phases th.right{text-align:right}
+  table.phases th:nth-child(4){padding-right:22px}
+  table.phases .out{padding-left:6px}
+  @media (max-width:900px){
+    table.phases, table.phases tbody{display:block;width:100%}
+    table.phases thead{display:none}
+    table.phases tr{
+      display:grid;grid-template-columns:40px minmax(0,1fr) auto;
+      align-items:baseline;gap:2px 10px;padding:14px 0;
+      border-bottom:1px solid var(--hair);
+    }
+    table.phases td{border:none;padding:0;width:auto}
+    table.phases .code{grid-area:1/1/2/2;padding-top:3px}
+    table.phases .item{grid-area:1/2/2/3;width:auto;font-size:16px}
+    table.phases .num{grid-area:1/3/2/4;width:auto;text-align:right;font-size:16px}
+    table.phases .dim{grid-area:2/3/3/4;width:auto;text-align:right;font-size:13px}
+    table.phases .out{grid-area:2/1/3/3;margin-top:5px;padding:0 10px 0 0;font-size:13.5px}
+  }
+
+  /* ---------------- team ---------------- */
+  .team-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+  .members{border-top:1px solid var(--hair2)}
+  .member{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:12px 0;border-bottom:1px solid var(--hair)}
+  .member .who{font-family:var(--display);font-size:16px;font-weight:600;color:var(--ink);line-height:1.2}
+  .member .who em{display:block;font-family:var(--body);font-style:normal;font-size:12px;font-weight:400;color:var(--faint);margin-top:3px;letter-spacing:.06em}
+  .member p{margin:0;font-size:14px;color:var(--dim);line-height:1.45}
+
+  .load-cap{display:flex;justify-content:space-between;gap:16px;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint)}
+  .chart{
+    position:relative;display:grid;grid-template-columns:repeat(6,1fr);
+    gap:clamp(6px,1.4vw,16px);align-items:end;height:130px;margin-top:26px;
+    border-bottom:1px solid var(--hair2);
+  }
+  .col{position:relative;height:130px;display:flex;align-items:flex-end}
+  .col .bar{width:100%;height:calc(var(--h) * 1.3px);background:rgba(233,242,247,.16);border-top:2px solid rgba(233,242,247,.72);transition:background .2s}
+  .col .val{position:absolute;left:0;right:0;bottom:calc(var(--h) * 1.3px + 7px);text-align:center;font-family:var(--display);font-size:15px;font-weight:600}
+  .col.tight .bar{border-top-color:var(--accent);background:rgba(242,183,5,.13)}
+  .col .bar:hover{background:rgba(233,242,247,.28)}
+  .col.tight .bar:hover{background:rgba(242,183,5,.24)}
+  .months{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.4vw,16px);margin-top:9px}
+  .months span{font-size:12.5px;color:var(--faint);text-align:center;letter-spacing:.03em}
+  .legend{margin-top:14px;font-size:13px;color:var(--faint);display:flex;gap:20px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:16px;height:2px;vertical-align:middle;margin-right:7px}
+
+  /* ---------------- assumptions ---------------- */
+  ol.asm{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair2)}
+  ol.asm li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+  ol.asm b{font-family:var(--display);font-size:13px;color:var(--teal);letter-spacing:.06em;font-weight:600}
+  ol.asm span{font-size:14.5px;color:var(--dim);line-height:1.5;max-width:70ch}
+
+  /* ---------------- risks ---------------- */
+  .risks{border-top:1px solid var(--hair2)}
+  .risk{padding:16px 0;border-bottom:1px solid var(--hair)}
+  .risk-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .risk-name{font-family:var(--display);font-size:18px;font-weight:600;color:var(--ink)}
+  .chip{
+    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+    padding:2px 7px;border:1px solid currentColor;
+  }
+  .chip.hi{color:#ff9b8a}
+  .chip.mid{color:var(--accent)}
+  .risk p{margin:0 0 6px;font-size:14.5px;color:var(--dim);line-height:1.5;max-width:72ch}
+  .risk p.resp{margin:0;color:var(--faint);font-size:14px}
+  .risk p.resp::before{content:"Response  ";font-family:var(--display);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-right:4px}
+
+  /* ---------------- out of scope ---------------- */
+  ul.oos{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair2)}
+  ul.oos li{padding:9px 0 9px 18px;border-bottom:1px solid var(--hair);font-size:14.5px;color:var(--dim);position:relative}
+  ul.oos li::before{content:"";position:absolute;left:2px;top:18px;width:6px;height:1px;background:var(--faint)}
+
+  footer{
+    margin-top:clamp(30px,4vw,48px);padding-top:16px;border-top:1px solid var(--hair);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--faint);
+  }
+  footer .note{max-width:58ch}
+
+  @media (max-width:900px){
+    .sec{grid-template-columns:1fr;gap:14px}
+    .sec > h2{font-size:17px}
+    .ledger div{grid-template-columns:1fr;gap:2px}
+    .ledger dt{padding-top:0}
+    .member{grid-template-columns:1fr;gap:4px}
+    .titleblock > div{border-right:none;border-bottom:1px solid var(--hair)}
+    .sheet-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .drawing{min-width:780px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="org">Cisco &nbsp;/&nbsp; Mechanical Quality</div>
+    <div class="stamp">Version 0.1 &nbsp;·&nbsp; draft for review &nbsp;·&nbsp; 12 Dec 2026</div>
+  </div>
+
+  <h1>Quality data analysis, from the drawing to the report</h1>
+  <p class="standfirst">
+    A conversational agent over the quality data stack, plus a workflow that reads mechanical drawings and turns
+    dimensions and tolerances into a structured dataset. <b>Three people, twenty-three weeks.</b>
+    Two hundred ninety-nine person-days across five releases.
+  </p>
+
+  <div class="sheet">
+    <div class="sheet-inner">
+      <div class="sheet-title">
+        <span>Programme schedule</span>
+        <span>All durations in working weeks</span>
+      </div>
+    </div>
+
+    <div class="sheet-scroll">
+<svg class="drawing" viewBox="0 0 1240 494" role="img" aria-labelledby="dt dd">
+        <title id="dt">Programme schedule and milestones</title>
+        <desc id="dd">Five delivery phases over twenty-three weeks totalling 299 person-days, with five milestones and one parallel visual workstream.</desc>
+        <g class="reveal">
+            <line x1="300" y1="44" x2="300" y2="478" stroke="#e9f2f7" stroke-opacity="0.1" stroke-width="1"/>
+            <line x1="339.83" y1="44" x2="339.83" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="379.65" y1="44" x2="379.65" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="419.48" y1="44" x2="419.48" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="459.3" y1="44" x2="459.3" y2="478" stroke="#e9f2f7" stroke-opacity="0.1" stroke-width="1"/>
+            <line x1="499.13" y1="44" x2="499.13" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="538.96" y1="44" x2="538.96" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="578.78" y1="44" x2="578.78" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="618.61" y1="44" x2="618.61" y2="478" stroke="#e9f2f7" stroke-opacity="0.1" stroke-width="1"/>
+            <line x1="658.43" y1="44" x2="658.43" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="698.26" y1="44" x2="698.26" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="738.09" y1="44" x2="738.09" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="777.91" y1="44" x2="777.91" y2="478" stroke="#e9f2f7" stroke-opacity="0.1" stroke-width="1"/>
+            <line x1="817.74" y1="44" x2="817.74" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="857.57" y1="44" x2="857.57" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="897.39" y1="44" x2="897.39" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="937.22" y1="44" x2="937.22" y2="478" stroke="#e9f2f7" stroke-opacity="0.1" stroke-width="1"/>
+            <line x1="977.04" y1="44" x2="977.04" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="1016.87" y1="44" x2="1016.87" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="1056.7" y1="44" x2="1056.7" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="1096.52" y1="44" x2="1096.52" y2="478" stroke="#e9f2f7" stroke-opacity="0.1" stroke-width="1"/>
+            <line x1="1136.35" y1="44" x2="1136.35" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="1176.17" y1="44" x2="1176.17" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="1216" y1="44" x2="1216" y2="478" stroke="#e9f2f7" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="300" y1="34" x2="300" y2="44" stroke="#e9f2f7" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="305" y="30" fill="#e9f2f7" fill-opacity="0.55" font-size="12" letter-spacing="0.04em">Jan 2027</text>
+            <line x1="459.3" y1="34" x2="459.3" y2="44" stroke="#e9f2f7" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="464.3" y="30" fill="#e9f2f7" fill-opacity="0.55" font-size="12" letter-spacing="0.04em">Feb</text>
+            <line x1="618.61" y1="34" x2="618.61" y2="44" stroke="#e9f2f7" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="623.61" y="30" fill="#e9f2f7" fill-opacity="0.55" font-size="12" letter-spacing="0.04em">Mar</text>
+            <line x1="794.98" y1="34" x2="794.98" y2="44" stroke="#e9f2f7" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="799.98" y="30" fill="#e9f2f7" fill-opacity="0.55" font-size="12" letter-spacing="0.04em">Apr</text>
+            <line x1="965.66" y1="34" x2="965.66" y2="44" stroke="#e9f2f7" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="970.66" y="30" fill="#e9f2f7" fill-opacity="0.55" font-size="12" letter-spacing="0.04em">May</text>
+            <line x1="1142.04" y1="34" x2="1142.04" y2="44" stroke="#e9f2f7" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="1147.04" y="30" fill="#e9f2f7" fill-opacity="0.55" font-size="12" letter-spacing="0.04em">Jun</text>
+            <line x1="300" y1="80" x2="1216" y2="80" stroke="#e9f2f7" stroke-opacity="0.45" stroke-width="1"/>
+            <polyline points="309,75.5 300,80 309,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <polyline points="450.3,75.5 459.3,80 450.3,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <text x="379.65" y="70" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.72" font-size="12.5" font-weight="600">4 wk</text>
+            <polyline points="468.3,75.5 459.3,80 468.3,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <polyline points="768.91,75.5 777.91,80 768.91,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <text x="618.605" y="70" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.72" font-size="12.5" font-weight="600">8 wk</text>
+            <polyline points="786.91,75.5 777.91,80 786.91,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <polyline points="968.04,75.5 977.04,80 968.04,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <text x="877.4749999999999" y="70" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.72" font-size="12.5" font-weight="600">5 wk</text>
+            <polyline points="986.04,75.5 977.04,80 986.04,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <polyline points="1127.35,75.5 1136.35,80 1127.35,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <text x="1056.695" y="70" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.72" font-size="12.5" font-weight="600">4 wk</text>
+            <polyline points="1145.35,75.5 1136.35,80 1145.35,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <polyline points="1207,75.5 1216,80 1207,84.5" fill="none" stroke="#e9f2f7" stroke-opacity="0.7" stroke-width="1.1"/>
+            <text x="1176.175" y="70" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.72" font-size="12.5" font-weight="600">2 wk</text>
+            <line x1="300" y1="62" x2="300" y2="94" stroke="#e9f2f7" stroke-opacity="0.5" stroke-width="1"/>
+            <line x1="459.3" y1="62" x2="459.3" y2="94" stroke="#e9f2f7" stroke-opacity="0.5" stroke-width="1"/>
+            <line x1="777.91" y1="62" x2="777.91" y2="94" stroke="#e9f2f7" stroke-opacity="0.5" stroke-width="1"/>
+            <line x1="977.04" y1="62" x2="977.04" y2="94" stroke="#e9f2f7" stroke-opacity="0.5" stroke-width="1"/>
+            <line x1="1136.35" y1="62" x2="1136.35" y2="94" stroke="#e9f2f7" stroke-opacity="0.5" stroke-width="1"/>
+            <line x1="1216" y1="62" x2="1216" y2="94" stroke="#e9f2f7" stroke-opacity="0.5" stroke-width="1"/>
+            <rect x="300" y="105" width="159.3" height="26" fill="#e9f2f7" fill-opacity="0.1" stroke="#e9f2f7" stroke-opacity="0.6" stroke-width="1"/>
+            <line x1="300" y1="105" x2="300" y2="131" stroke="#e9f2f7" stroke-opacity="0.9" stroke-width="2"/>
+            <text x="311" y="122.5" fill="#e9f2f7" fill-opacity="0.66" font-size="12">4 weeks</text>
+            <text x="274" y="117" text-anchor="end" fill="#e9f2f7" fill-opacity="0.93" font-size="14" font-weight="600">Requirements & data prep</text>
+            <text x="274" y="134" text-anchor="end" fill="#e9f2f7" fill-opacity="0.48" font-size="12">42 person-days</text>
+            <rect x="459.3" y="149" width="318.60999999999996" height="26" fill="#e9f2f7" fill-opacity="0.26" stroke="#e9f2f7" stroke-opacity="0.6" stroke-width="1"/>
+            <line x1="459.3" y1="149" x2="459.3" y2="175" stroke="#e9f2f7" stroke-opacity="0.9" stroke-width="2"/>
+            <text x="470.3" y="166.5" fill="#e9f2f7" fill-opacity="0.66" font-size="12">8 weeks</text>
+            <text x="274" y="161" text-anchor="end" fill="#e9f2f7" fill-opacity="0.93" font-size="14" font-weight="600">Core framework & NL2SQL</text>
+            <text x="274" y="178" text-anchor="end" fill="#e9f2f7" fill-opacity="0.48" font-size="12">108 person-days</text>
+            <rect x="777.91" y="193" width="199.13" height="26" fill="#e9f2f7" fill-opacity="0.18" stroke="#e9f2f7" stroke-opacity="0.6" stroke-width="1"/>
+            <line x1="777.91" y1="193" x2="777.91" y2="219" stroke="#e9f2f7" stroke-opacity="0.9" stroke-width="2"/>
+            <text x="788.91" y="210.5" fill="#e9f2f7" fill-opacity="0.66" font-size="12">5 weeks</text>
+            <text x="274" y="205" text-anchor="end" fill="#e9f2f7" fill-opacity="0.93" font-size="14" font-weight="600">Multi-source analysis & reporting</text>
+            <text x="274" y="222" text-anchor="end" fill="#e9f2f7" fill-opacity="0.48" font-size="12">57 person-days</text>
+            <rect x="977.04" y="237" width="159.30999999999995" height="26" fill="#e9f2f7" fill-opacity="0.15" stroke="#e9f2f7" stroke-opacity="0.6" stroke-width="1"/>
+            <line x1="977.04" y1="237" x2="977.04" y2="263" stroke="#e9f2f7" stroke-opacity="0.9" stroke-width="2"/>
+            <text x="988.04" y="254.5" fill="#e9f2f7" fill-opacity="0.66" font-size="12">4 weeks</text>
+            <text x="274" y="249" text-anchor="end" fill="#e9f2f7" fill-opacity="0.93" font-size="14" font-weight="600">DFM drawing recognition</text>
+            <text x="274" y="266" text-anchor="end" fill="#e9f2f7" fill-opacity="0.48" font-size="12">48 person-days</text>
+            <rect x="1136.35" y="281" width="79.65000000000009" height="26" fill="#e9f2f7" fill-opacity="0.09" stroke="#e9f2f7" stroke-opacity="0.6" stroke-width="1"/>
+            <line x1="1136.35" y1="281" x2="1136.35" y2="307" stroke="#e9f2f7" stroke-opacity="0.9" stroke-width="2"/>
+            <text x="1147.35" y="298.5" fill="#e9f2f7" fill-opacity="0.66" font-size="12">2 weeks</text>
+            <text x="274" y="293" text-anchor="end" fill="#e9f2f7" fill-opacity="0.93" font-size="14" font-weight="600">Stabilization & delivery</text>
+            <text x="274" y="310" text-anchor="end" fill="#e9f2f7" fill-opacity="0.48" font-size="12">24 person-days</text>
+            <line x1="459.3" y1="338" x2="1136.35" y2="338" stroke="#86c9c0" stroke-opacity="0.85" stroke-width="2" stroke-dasharray="7 6"/>
+            <text x="274" y="337" text-anchor="end" fill="#86c9c0" font-size="13" font-weight="500">Visual workstream, in parallel</text>
+            <text x="274" y="354" text-anchor="end" fill="#e9f2f7" fill-opacity="0.4" font-size="12">Feb to May, takes pressure off the May peak</text>
+            <line x1="459.3" y1="354" x2="459.3" y2="356" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="459.3" y1="373" x2="459.3" y2="379" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1"/>
+            <rect x="454.8" y="361.5" width="9" height="9" transform="rotate(45 459.3 366)" fill="#0e2536" stroke="#f2b705" stroke-width="1.5"/>
+            <text x="463.3" y="390" text-anchor="start" fill="#f2b705" font-size="13" font-weight="700" letter-spacing="0.04em">M0</text>
+            <text x="463.3" y="405" text-anchor="start" fill="#e9f2f7" fill-opacity="0.78" font-size="12">Design sign-off</text>
+            <text x="463.3" y="419" text-anchor="start" fill="#e9f2f7" fill-opacity="0.45" font-size="11.5">29 Jan</text>
+            <line x1="777.91" y1="354" x2="777.91" y2="356" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="777.91" y1="373" x2="777.91" y2="425" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1"/>
+            <rect x="773.41" y="361.5" width="9" height="9" transform="rotate(45 777.91 366)" fill="#0e2536" stroke="#f2b705" stroke-width="1.5"/>
+            <text x="777.91" y="436" text-anchor="middle" fill="#f2b705" font-size="13" font-weight="700" letter-spacing="0.04em">M1</text>
+            <text x="777.91" y="451" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.78" font-size="12">V1 minimum usable</text>
+            <text x="777.91" y="465" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.45" font-size="11.5">26 Mar</text>
+            <line x1="977.04" y1="354" x2="977.04" y2="356" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="977.04" y1="373" x2="977.04" y2="379" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1"/>
+            <rect x="972.54" y="361.5" width="9" height="9" transform="rotate(45 977.04 366)" fill="#0e2536" stroke="#f2b705" stroke-width="1.5"/>
+            <text x="977.04" y="390" text-anchor="middle" fill="#f2b705" font-size="13" font-weight="700" letter-spacing="0.04em">M2</text>
+            <text x="977.04" y="405" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.78" font-size="12">V2 release</text>
+            <text x="977.04" y="419" text-anchor="middle" fill="#e9f2f7" fill-opacity="0.45" font-size="11.5">30 Apr</text>
+            <line x1="1136.35" y1="354" x2="1136.35" y2="356" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="1136.35" y1="373" x2="1136.35" y2="425" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1"/>
+            <rect x="1131.85" y="361.5" width="9" height="9" transform="rotate(45 1136.35 366)" fill="#0e2536" stroke="#f2b705" stroke-width="1.5"/>
+            <text x="1132.35" y="436" text-anchor="end" fill="#f2b705" font-size="13" font-weight="700" letter-spacing="0.04em">M3</text>
+            <text x="1132.35" y="451" text-anchor="end" fill="#e9f2f7" fill-opacity="0.78" font-size="12">V3 feature complete</text>
+            <text x="1132.35" y="465" text-anchor="end" fill="#e9f2f7" fill-opacity="0.45" font-size="11.5">28 May</text>
+            <line x1="1216" y1="354" x2="1216" y2="356" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="1216" y1="373" x2="1216" y2="379" stroke="#f2b705" stroke-opacity="0.28" stroke-width="1"/>
+            <rect x="1211.5" y="361.5" width="9" height="9" transform="rotate(45 1216 366)" fill="#0e2536" stroke="#f2b705" stroke-width="1.5"/>
+            <text x="1212" y="390" text-anchor="end" fill="#f2b705" font-size="13" font-weight="700" letter-spacing="0.04em">M4</text>
+            <text x="1212" y="405" text-anchor="end" fill="#e9f2f7" fill-opacity="0.78" font-size="12">Regional stable</text>
+            <text x="1212" y="419" text-anchor="end" fill="#e9f2f7" fill-opacity="0.45" font-size="11.5">11 Jun</text>
+            <line x1="300" y1="478" x2="1216" y2="478" stroke="#e9f2f7" stroke-opacity="0.18" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+
+    <dl class="titleblock">
+      <div><dt>Client</dt><dd>Cisco<small>Mechanical quality, CQT</small></dd></div>
+      <div><dt>Window</dt><dd>23 weeks<small>04 Jan – 11 Jun 2027</small></dd></div>
+      <div><dt>Effort</dt><dd>299 <span class="u">person-days</span><small>87% of available capacity</small></dd></div>
+      <div><dt>Team</dt><dd>3 <span class="u">people</span><small>1 lead, 2 engineers</small></dd></div>
+      <div><dt>Reserve</dt><dd style="color:var(--teal)">46 <span class="u">person-days</span><small>13% contingency</small></dd></div>
+    </dl>
+  </div>
+
+  <!-- S C O P E -->
+  <div class="sec">
+    <h2>Scope</h2>
+    <div class="sec-body">
+      <p>
+        Conversational agent for NL2SQL and cross-source deep analysis over the quality data stack
+        (Snowflake / VMES), knowledge base retrieval, visualisation and report generation; plus a DFM workflow
+        that reads mechanical drawings, extracts dimensions and tolerances and links them to SPC data.
+      </p>
+      <p>
+        Scope items 5 and 6 of the requirement list were withdrawn by the client and are covered inside item 4.
+      </p>
+    </div>
+  </div>
+
+  <!-- A T   A   G L A N C E -->
+  <div class="sec">
+    <h2>At a glance</h2>
+    <div class="sec-body">
+      <dl class="ledger">
+        <div><dt>Delivered in</dt><dd>5 phases, 5 releases, 23 working weeks</dd></div>
+        <div><dt>Planned window</dt><dd>04 January 2027 – 11 June 2027</dd></div>
+        <div><dt>Total effort</dt><dd><b>299 person-days</b> · 3-person core team (1 lead, 2 engineers) · 87% utilisation of available capacity</dd></div>
+        <div><dt>Capacity</dt><dd>345 person-days available at 3 FTE → <b>46 person-days held as contingency</b> (13.3%)</dd></div>
+        <div><dt>Estimate accuracy</dt><dd>−10% / +20%. The spread is driven by two things only: the drawing-recognition accuracy that CQT will accept, and the date on which Snowflake / VMES read-only access is granted.</dd></div>
+        <div><dt>Estimating basis</dt><dd>Effort derived from the eight requirement areas in the RFP workbook, using the existing proof of concept as the starting code base and a 3-person delivery team.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- P H A S E S -->
+  <div class="sec">
+    <h2>What each phase delivers</h2>
+    <div class="sec-body">
+      <table class="phases">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Phase</th>
+            <th class="right">Effort</th>
+            <th class="right">Share</th>
+            <th>Outcome at the end of the phase</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td class="code">P0</td>
+          <td class="item">Requirements analysis & data preparation</td>
+          <td class="num">42</td>
+          <td class="num dim">14.0%</td>
+          <td class="out">Signed-off requirements and scope baseline, approved Snowflake / VMES read-only access, curated drawing and report samples, agreed architecture and reuse plan.</td>
+        </tr>
+        <tr>
+          <td class="code">P1</td>
+          <td class="item">Core framework, NL2SQL &amp; human-in-the-loop UI</td>
+          <td class="num">108</td>
+          <td class="num dim">36.1%</td>
+          <td class="out">V1 — conversational NL2SQL over the quality data stack, secure read-only query execution, traceable answers, chart rendering, file review and correction by the user.</td>
+        </tr>
+        <tr>
+          <td class="code">P2</td>
+          <td class="item">Multi-source deep analysis, knowledge base &amp; reporting</td>
+          <td class="num">57</td>
+          <td class="num dim">19.1%</td>
+          <td class="out">V2 — multi-database and multi-format analysis, knowledge base retrieval with citation, report generation and export, scheduled e-mail output.</td>
+        </tr>
+        <tr>
+          <td class="code">P3</td>
+          <td class="item">DFM drawing recognition &amp; tolerance analysis</td>
+          <td class="num">48</td>
+          <td class="num dim">16.1%</td>
+          <td class="out">V3 — drawing content location and detection, dimension and tolerance extraction into a structured dataset, classification board, tolerance analysis against SPC data.</td>
+        </tr>
+        <tr>
+          <td class="code">P4</td>
+          <td class="item">Stabilization &amp; delivery</td>
+          <td class="num">24</td>
+          <td class="num dim">8.0%</td>
+          <td class="out">Regional stable version — system test and UAT sign-off, performance and security hardening, production cutover, documentation and handover.</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- T E A M -->
+  <div class="sec">
+    <h2>Team and capacity</h2>
+    <div class="sec-body">
+      <div class="team-grid">
+        <div class="members">
+          <div class="member">
+            <div class="who">Tech Lead / AI Architect<em>1.0 FTE · peak 1.0</em></div>
+            <p>Architecture and solution design, LLM and Vision model integration, secure query service, deep-analysis logic, DFM workflow integration, deployment, project management and reporting.</p>
+          </div>
+          <div class="member">
+            <div class="who">AI &amp; Backend Engineer<em>1.0 FTE · peak 1.0</em></div>
+            <p>Workflow framework, memory and vector store, prompt and tool registry, NL2SQL engine, multi-source ingestion, knowledge base retrieval, SPC database linkage, DevOps.</p>
+          </div>
+          <div class="member">
+            <div class="who">Frontend &amp; Vision Engineer<em>1.0 FTE · peak 0.96</em></div>
+            <p>Human-in-the-loop UI, traceability panel, visualisation, drawing detection and extraction, classification board, report generation, scheduler and e-mail output, accuracy tuning.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="load-cap"><span>Utilisation by month</span><span>Person-days used against capacity</span></div>
+          <div class="chart">
+            <div class="col" style="--h:76"><div class="val">76</div><div class="bar"></div></div>
+            <div class="col" style="--h:89"><div class="val">89</div><div class="bar"></div></div>
+            <div class="col" style="--h:90"><div class="val">90</div><div class="bar"></div></div>
+            <div class="col tight" style="--h:92"><div class="val">92</div><div class="bar"></div></div>
+            <div class="col" style="--h:82"><div class="val">82</div><div class="bar"></div></div>
+            <div class="col tight" style="--h:95"><div class="val">95</div><div class="bar"></div></div>
+          </div>
+          <div class="months">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+          </div>
+          <div class="legend">
+            <span><i style="background:rgba(233,242,247,.72)"></i>Under 90% loaded</span>
+            <span><i style="background:var(--accent)"></i>90% and above</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A S S U M P T I O N S -->
+  <div class="sec">
+    <h2>Key assumptions</h2>
+    <div class="sec-body">
+      <ol class="asm">
+        <li><b>A1</b><span>The existing proof of concept (chat UI, NL2SQL flow, drawing detector) is reused as the code base. A rebuild would add 60 to 80 person-days.</span></li>
+        <li><b>A2</b><span>Snowflake and VMES read-only views, LLM API access and the deployment environment are available by the end of January 2027. A four-week delay pushes V1 out by three to four weeks.</span></li>
+        <li><b>A3</b><span>Cisco IT provides an internal text and vision LLM. No model training or fine-tuning is included — drawing accuracy is met with prompt engineering plus human review.</span></li>
+        <li><b>A4</b><span>Basic vector retrieval with source citation is sufficient for the knowledge base. No knowledge graph, no advanced re-ranking, no cross-site federation.</span></li>
+        <li><b>A5</b><span>Two fixed report templates with Word / Excel export cover the reporting requirement. Each additional template adds about three person-days.</span></li>
+        <li><b>A6</b><span>Single region, single tenant, English and Chinese UI. No high availability, disaster recovery or multi-tenant support in this phase.</span></li>
+        <li><b>A7</b><span>Acceptance is by functional demonstration against the requirement table. No formal accuracy certification or third-party audit.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- R I S K S -->
+  <div class="sec">
+    <h2>Key risks</h2>
+    <div class="sec-body">
+      <div class="risks">
+        <div class="risk">
+          <div class="risk-head"><span class="risk-name">Data access</span><span class="chip hi">High</span></div>
+          <p>Snowflake / VMES read-only provisioning and the security approval may exceed the January window and block NL2SQL validation.</p>
+          <p class="resp">Approval started in week 1; a local sample extract is the development fallback; the topic is escalated weekly against the V1 milestone.</p>
+        </div>
+        <div class="risk">
+          <div class="risk-head"><span class="risk-name">Drawing accuracy</span><span class="chip hi">High</span></div>
+          <p>Dimension and tolerance extraction may not reach the accuracy level agreed with CQT, even after prompt tuning.</p>
+          <p class="resp">The accuracy KPI and evaluation set are fixed in January; the visual workstream runs from February, not May; human correction is accepted as the operating mode.</p>
+        </div>
+        <div class="risk">
+          <div class="risk-head"><span class="risk-name">Capacity</span><span class="chip mid">Medium</span></div>
+          <p>Three people with no dedicated QA, analyst or project manager. The lead is fully loaded and is a single point of failure.</p>
+          <p class="resp">Scope is frozen after V2; the 46-day reserve is held unallocated; a part-time vision specialist for 20 days would remove the largest gap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O U T   O F   S C O P E -->
+  <div class="sec">
+    <h2>Not included</h2>
+    <div class="sec-body">
+      <ul class="oos">
+        <li>Model training, fine-tuning and large-scale annotation campaigns.</li>
+        <li>Knowledge graph construction, advanced re-ranking, cross-site knowledge base federation.</li>
+        <li>PowerPoint report builder, custom report designer, user-defined templates.</li>
+        <li>Multi-region deployment, high availability, disaster recovery, multi-tenant support.</li>
+        <li>Production hypercare, L1 / L2 support and operational SLA after the M4 handover.</li>
+        <li>Any requirement added after the January scope baseline is signed off — handled through change control.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span class="note">
+      Detail behind this overview — task-level WBS, role loading, full risk register, basis of estimate — is
+      available on request. Effort is stated in person-days and excludes price.
+    </span>
+    <span>Mechanical Quality Data Analysis AI Agent · v0.1</span>
+  </footer>
+
+</div>
+</body>
+</html>

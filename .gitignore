@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Playwright / browser MCP scratch
+.playwright-mcp/
+preview/
+pv2/
+share/
+
+# Rendered verification output
+*.pdf
+shot-*.png
+sh*.png
