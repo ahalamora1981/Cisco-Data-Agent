@@ -7,6 +7,11 @@ the product code base.
 
 **Status:** v0.1 — draft for review.
 
+| | |
+|---|---|
+| Requirements | [`PRD.md`](PRD.md) — product requirements, 48 functional requirements, open questions |
+| Effort & timeline | this README |
+
 ---
 
 ## Deliverables
